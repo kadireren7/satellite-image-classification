@@ -1,5 +1,4 @@
-import torch
-from torch.utils.data import DataLoader, random_split
+from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 
 
@@ -12,25 +11,9 @@ transform = transforms.Compose([
     )
 ])
 
-classes = ["AnnualCrop", "Forest", "Industrial", "Residential", "SeaLake"]
-
-dataset = datasets.ImageFolder(
-    "data/Dataset",
-    transform=transform
-)
-
-dataset.samples = [
-    (path, classes.index(dataset.classes[label]))
-    for path, label in dataset.samples
-    if dataset.classes[label] in classes
-]
-dataset.classes = classes
-
-train_data, val_data, test_data = random_split(
-    dataset,
-    [0.7, 0.15, 0.15],
-    generator=torch.Generator().manual_seed(42)
-)
+train_data = datasets.ImageFolder("data/Dataset/train", transform=transform)
+val_data = datasets.ImageFolder("data/Dataset/val", transform=transform)
+test_data = datasets.ImageFolder("data/Dataset/test", transform=transform)
 
 train_loader = DataLoader(
     train_data,

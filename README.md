@@ -1,4 +1,4 @@
-# LandCover
+# Satellite Image Classification
 
 Land cover classification of Sentinel-2 satellite images with a pretrained ResNet-18 (PyTorch), plus a simple Streamlit application for predictions.
 
@@ -8,8 +8,8 @@ The goal is to classify satellite images into land cover types automatically. A 
 
 | File | Purpose |
 |---|---|
-| `prepare.py` | Moves the downloaded images into one folder per class |
-| `dataset.py` | Loads the five classes, applies transforms, splits 70/15/15 (seed 42) |
+| `prepare.py` | Splits the images of the five classes 70/15/15 (seed 42) into `train`, `val` and `test` folders |
+| `dataset.py` | Loads the `train`, `val` and `test` folders and applies transforms |
 | `model.py` | Creates ResNet-18 with ImageNet weights and a 5-class output layer |
 | `train.py` | Trains the model and saves the best one by validation accuracy |
 | `evaluate.py` | Computes test metrics and saves plots to `results/` |

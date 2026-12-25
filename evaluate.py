@@ -13,7 +13,7 @@ from sklearn.metrics import (
     auc
 )
 
-from dataset import dataset, test_loader
+from dataset import test_data, test_loader
 from model import create_model
 
 
@@ -25,7 +25,7 @@ model.load_state_dict(
 )
 model.eval()
 
-classes = dataset.classes
+classes = test_data.classes
 
 y_true = []
 y_pred = []

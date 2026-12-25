@@ -8,7 +8,10 @@ from torchvision import transforms
 from model import create_model
 
 
-st.set_page_config(page_title="LandCover", layout="wide")
+st.set_page_config(
+    page_title="Satellite Image Classification",
+    layout="wide"
+)
 
 classes = ["AnnualCrop", "Forest", "Industrial", "Residential", "SeaLake"]
 
